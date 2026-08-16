@@ -14,7 +14,7 @@ ERROR="[${RED}ERROR$RESET]"
 
 
 yn_question() {
-	local question="$1"
+	local question=${1:?"Missing question"}
 
 	printf "%s [Y/n] " "$question"
 	read -r answer
@@ -30,33 +30,33 @@ yn_question() {
 }
 
 log_success() {
-    local message="$1"
+    local message=${1:?"Missing message"}
     printf "%s %s\n" "$SUCCESS" "$message"
 }
 
 log_info() {
-	local message="$1"
+	local message=${1:?"Missing message"}
 	printf "%s %s\n" "$INFO" "$message"
 }
 
 log_warning() {
-	local message="$1"
+	local message=${1:?"Missing message"}
 	printf "%s %s\n" "$WARNING" "$message"
 }
 
 log_error() {
-	local message="$1"
+	local message=${1:?"Missing message"}
 	printf "%s %s\n" "$ERROR" "$message" >&2
 }
 
 log_fatal() {
-	local message="$1"
+	local message=${1:?"Missing message"}
 	printf "%s %s\n" "$ERROR" "$message" >&2
 	exit 1
 }
 
 check_distro() {
-	local distros="$1"
+	local distros=${1:?"Missing distros"}
 
 	if [ ! -f /etc/os-release ]; then
 		log_fatal "/etc/os-release is not a regular file"
@@ -85,9 +85,9 @@ check_distro() {
 }
 
 install_packages() {
-	local distros="$1"
-	local update_command="$2"
-	local install_command="$3"
+	local distros=${1:?"Missing distros"}
+	local update_command=${2:?"Missing update_command"}
+	local install_command=${3:?"Missing install_command"}
 
 	if [[ " $distros " != *" $DISTRO "* ]]; then
 		return 0

@@ -37,7 +37,16 @@ install_zsh_plugins() {
 }
 
 
-COMMON_PACKAGES="git less curl unzip make bash zsh tmux"
+COMMON_PACKAGES="
+	git
+	less
+	curl
+	unzip
+	make
+	bash
+	zsh
+	tmux
+"
 
 check_distro "Arch CachyOS Ubuntu Debian"
 install_packages "Arch CachyOS" "sudo pacman -Syu --noconfirm" "sudo pacman -S --needed --noconfirm $COMMON_PACKAGES"
