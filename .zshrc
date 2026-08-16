@@ -2,7 +2,12 @@ export ZSH="$HOME/.oh-my-zsh"
 
 # Default apps
 export EDITOR="nvim"
-export BROWSER="brave"
+
+if command -v zen >/dev/null 2>&1; then
+	export BROWSER="zen"
+elif [ -f "/mnt/c/Program Files/Zen Browser/zen.exe" ]; then
+	export BROWSER="/mnt/c/Program Files/Zen Browser/zen.exe"
+fi
 
 plugins=(
 	git
@@ -16,6 +21,8 @@ export PATH="$HOME/.local/bin:$PATH"
 # Prompt
 if command -v oh-my-posh >/dev/null 2>&1; then
 	eval "$(oh-my-posh init zsh)"
+else
+	ZSH_THEME="robbyrussell"
 fi
 
 source $ZSH/oh-my-zsh.sh
