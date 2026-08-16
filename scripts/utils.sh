@@ -89,9 +89,10 @@ install_packages() {
 	local update_command=${2:?"Missing update_command"}
 	local install_command=${3:?"Missing install_command"}
 
-	if [[ " $distros " != *" $DISTRO "* ]]; then
-		return 0
-	fi
+	case " $distros " in
+		*" $DISTRO "*) ;;
+		*) return 0 ;;
+	esac
 
 	log_info "Updating packages..."
 	if ! eval "$update_command"; then
