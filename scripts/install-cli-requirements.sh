@@ -38,24 +38,28 @@ install_zsh_plugins() {
 install_neovim() {
 	log_info "Installing neovim..."
 
-	if [[ *" $DISTRO "* == " Arch CachyOS " ]]; then
-		if ! sudo pacman -S --needed --noconfirm neovim; then
-			log_fatal "Failed to install neovim"
-		fi
-	elif [[ *" $DISTRO "* == " Debian Ubuntu " ]]; then
-		local app_image="$(mktemp)"
+	if ! comamnd -v nvim >/dev/null 2>&1; then
+		if [[ " Arch CachyOS " == *" $DISTRO "* ]]; then
+			if ! sudo pacman -S --needed --noconfirm neovim; then
+				log_fatal "Failed to install neovim"
+			fi
+		elif [[ " Debian Ubuntu " == *" $DISTRO "* ]]; then
+			local app_image="$(mktemp)"
 
-		if ! curl -fL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.appimage -o "$app_image"; then
-			log_fatal "Failed to download neovim to $app_image"
-		fi
+			if ! curl -fL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.appimage -o "$app_image"; then
+				log_fatal "Failed to download neovim to $app_image"
+			fi
 
-		if ! chmod +x "$app_image"; then
-			log_fatal "Failed to change permissions of $app_image"
-		fi
+			if ! chmod +x "$app_image"; then
+				log_fatal "Failed to change permissions of $app_image"
+			fi
 
-		if ! sudo mv "$app_image" /usr/bin/nvim; then
-			log_fatal "Failed to move $app_image to /usr/bin/nvim"
+			if ! sudo mv "$app_image" /usr/bin/nvim; then
+				log_fatal "Failed to move $app_image to /usr/bin/nvim"
+			fi
 		fi
+	else
+		log_info "neovim already installed, skipping..."
 	fi
 }
 
@@ -95,3 +99,4 @@ check_distro "Arch CachyOS Debian Ubuntu"
 install_packages "Arch CachyOS" "sudo pacman -Syu --noconfirm" "sudo pacman -S --needed --noconfirm ${COMMON_PACKAGES[*]} ${ARCH_PACKAGES[*]}"
 install_packages "Debian Ubuntu" "sudo apt update && sudo apt upgrade -y" "sudo apt install -y ${COMMON_PACKAGES[*]} ${DEBIAN_PACKAGES[*]}"
 install_zsh_plugins
+install_neovim
