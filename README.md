@@ -26,6 +26,8 @@ gsettings set org.gnome.desktop.interface gtk-theme "adw-gtk3" # for GTK3 apps
 ```sh
 git clone --depth 1 https://github.com/gsistelos/dotfiles
 make # to create symbolic links for all configuration files
+make cli # to create symbolic links for CLI configuration files
+make desktop # to create symbolic links for desktop configuration files
 make ~/.bashrc # to create a symbolic link for `.bashrc`
 make ~/.config/hypr # to create a symbolic link for `.config/hypr`
 ```

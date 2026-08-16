@@ -10,13 +10,11 @@ install_zsh_plugins() {
 		local install_script
 		install_script="$(mktemp)"
 		if ! curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh -o "$install_script"; then
-			rm -f "$install_script"
-			log_fatal "Failed to download oh-my-zsh installer"
+			log_fatal "Failed to download oh-my-zsh installer to $install_script"
 		fi
 
 		if ! sh "$install_script" --unattended --keep-zshrc; then
-			rm -f "$install_script"
-			log_fatal "Failed to install oh-my-zsh"
+			log_fatal "Failed to install oh-my-zsh to $install_script"
 		fi
 		rm -f "$install_script"
 	else
@@ -27,28 +25,73 @@ install_zsh_plugins() {
 
 	ZSH_AUTOSUGGESTIONS="$ZSH_CUSTOM/plugins/zsh-autosuggestions"
 	if [ ! -d "$ZSH_AUTOSUGGESTIONS" ] && ! git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions "$ZSH_AUTOSUGGESTIONS"; then
-		log_fatal "Failed to install zsh-autosuggestions"
+		log_fatal "Failed to install zsh-autosuggestions to $ZSH_AUTOSUGGESTIONS"
 	fi
 
 	ZSH_SYNTAX_HIGHLIGHTING="$ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
 	if [ ! -d "$ZSH_SYNTAX_HIGHLIGHTING" ] && ! git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting "$ZSH_SYNTAX_HIGHLIGHTING"; then
-		log_fatal "Failed to install zsh-syntax-highlighting"
+		log_fatal "Failed to install zsh-syntax-highlighting to $ZSH_SYNTAX_HIGHLIGHTING"
 	fi
 }
 
 
-COMMON_PACKAGES="
+install_neovim() {
+	log_info "Installing neovim..."
+
+	if [[ *" $DISTRO "* == " Arch CachyOS " ]]; then
+		if ! sudo pacman -S --needed --noconfirm neovim; then
+			log_fatal "Failed to install neovim"
+		fi
+	elif [[ *" $DISTRO "* == " Debian Ubuntu " ]]; then
+		local app_image="$(mktemp)"
+
+		if ! curl -fL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.appimage -o "$app_image"; then
+			log_fatal "Failed to download neovim to $app_image"
+		fi
+
+		if ! chmod +x "$app_image"; then
+			log_fatal "Failed to change permissions of $app_image"
+		fi
+
+		if ! sudo mv "$app_image" /usr/bin/nvim; then
+			log_fatal "Failed to move $app_image to /usr/bin/nvim"
+		fi
+	fi
+}
+
+
+COMMON_PACKAGES=(
 	git
 	less
 	curl
+	wget
 	unzip
 	make
 	bash
 	zsh
 	tmux
-"
+	gcc
+	clang
+	ripgrep
+)
 
-check_distro "Arch CachyOS Ubuntu Debian"
-install_packages "Arch CachyOS" "sudo pacman -Syu --noconfirm" "sudo pacman -S --needed --noconfirm $COMMON_PACKAGES"
-install_packages "Ubuntu Debian" "sudo apt update && sudo apt upgrade -y" "sudo apt install -y $COMMON_PACKAGES"
+ARCH_PACKAGES=(
+	base-devel
+	fd
+	python-virtualenv
+	python-pip
+)
+
+DEBIAN_PACKAGES=(
+	build-essential
+	fd-find
+	python3-venv
+	python3-pip
+	pkg-config
+	libssl-dev
+)
+
+check_distro "Arch CachyOS Debian Ubuntu"
+install_packages "Arch CachyOS" "sudo pacman -Syu --noconfirm" "sudo pacman -S --needed --noconfirm ${COMMON_PACKAGES[*]} ${ARCH_PACKAGES[*]}"
+install_packages "Debian Ubuntu" "sudo apt update && sudo apt upgrade -y" "sudo apt install -y ${COMMON_PACKAGES[*]} ${DEBIAN_PACKAGES[*]}"
 install_zsh_plugins

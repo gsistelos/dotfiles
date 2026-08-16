@@ -3,7 +3,7 @@
 source "$(dirname "$0")/utils.sh"
 
 
-DESKTOP_PACKAGES="
+DESKTOP_PACKAGES=(
 	hyprland
 	foot
 	ttf-meslo-nerd
@@ -24,7 +24,7 @@ DESKTOP_PACKAGES="
 	grim
 	slurp
 	wl-clipboard
-"
+)
 
 check_distro "Arch CachyOS"
-install_packages "Arch CachyOS" "sudo pacman -Syu --noconfirm" "sudo pacman -S --needed --noconfirm $DESKTOP_PACKAGES"
+install_packages "Arch CachyOS" "sudo pacman -Syu --noconfirm" "sudo pacman -S --needed --noconfirm ${DESKTOP_PACKAGES[*]}"
