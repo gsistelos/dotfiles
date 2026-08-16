@@ -31,3 +31,9 @@ make desktop # to create symbolic links for desktop configuration files
 make ~/.bashrc # to create a symbolic link for `.bashrc`
 make ~/.config/hypr # to create a symbolic link for `.config/hypr`
 ```
+
+# Post-install
+
+Check `$(XDG_CONFIG_HOME)/nvim/lua/plugins/mason-lspconfig.lua`, there is a commented list of LSPs.
+
+Some LSPs may require node, I recommend installing with [fnm](https://github.com/Schniz/fnm).
