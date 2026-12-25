@@ -16,16 +16,14 @@
 
 ## Dark theme
 
-Run from the repository root in your desktop session. Back up any existing files at the link destinations first. The GTK 3 theme file maps Adwaita-dark to GTK’s built-in dark stylesheet for apps and file dialogs.
+GTK 3 uses the built-in Adwaita dark variant. GTK 4 and Libadwaita follow the desktop color preference. Run these commands from the repository root in your desktop session. Back up any existing GTK 3 settings before creating the link.
 
 ```sh
-for file in .config/gtk-3.0/settings.ini .config/gtk-4.0/settings.ini .local/share/themes/Adwaita-dark/gtk-3.0/gtk.css; do
-  mkdir -p "$HOME/$(dirname "$file")"
-  ln -s "$PWD/$file" "$HOME/$file"
-done
+mkdir -p "$HOME/.config/gtk-3.0"
+ln -s "$PWD/.config/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
 
+gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
 systemctl --user restart xdg-desktop-portal-gtk
 ```
 
