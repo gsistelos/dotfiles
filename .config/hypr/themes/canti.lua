@@ -1,4 +1,4 @@
 return {
-    border = "rgb(d94a45)",
-    inactive = "rgb(333333)",
+    border = "rgb(cc2817)",
+    inactive = "rgb(303030)",
 }
