@@ -1,7 +1,7 @@
 local mod = "SUPER"
 local dsp = hl.dsp
 
-hl.bind(mod .. " + T",         dsp.exec_cmd("ghostty"),                        { description = "Open Ghostty"        })
+hl.bind(mod .. " + T",         dsp.exec_cmd("GTK_IM_MODULE=simple ghostty"),   { description = "Open Ghostty"        })
 hl.bind(mod .. " + B",         dsp.exec_cmd("firefox"),                        { description = "Open Firefox"        })
 hl.bind(mod .. " + S",         dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'), { description = "Take a screenshot"   })
 hl.bind(mod .. " + Q",         dsp.window.close(),                             { description = "Close active window" })
