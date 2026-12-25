@@ -7,5 +7,7 @@ sudo pacman -S --needed \
   xdg-desktop-portal-hyprland \
   ghostty \
   firefox \
+  slurp \
+  grim \
   ttf-meslo-nerd \
   ttf-font-awesome
