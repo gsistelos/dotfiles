@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 set -e
 
-sudo pacman -Syu
-
 sudo pacman -S --needed       \
   hyprland                    \
   xdg-desktop-portal-hyprland \
