@@ -16,15 +16,6 @@
 
 ## Dark theme
 
-GTK 3 uses the built-in Adwaita dark variant. GTK 4 and Libadwaita follow the desktop color preference. Run these commands from the repository root in your desktop session. Back up any existing GTK 3 settings before creating the link.
+Run the desktop installer as your regular user. It uses sudo for package installation, then sets Adwaita and the desktop dark preference for your account. It links the GTK 3 settings if the file is missing and restarts the GTK portal only if it is running.
 
-```sh
-mkdir -p "$HOME/.config/gtk-3.0"
-ln -s "$PWD/.config/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
-
-gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
-gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-systemctl --user restart xdg-desktop-portal-gtk
-```
-
-Reopen running GTK apps and Firefox to pick up the theme.
+If you already have a GTK 3 settings file, compare it with [the repository settings](.config/gtk-3.0/settings.ini). Reopen Firefox and other running GTK apps if the theme hasn't changed.
