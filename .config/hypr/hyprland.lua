@@ -6,9 +6,9 @@ hl.monitor({ output = "DP-3", mode = "1920x1080@300.00Hz", position = "0x0",    
 
 hl.config({
     input = {
-        kb_layout = "us",
-        kb_variant = "intl",
-        sensitivity = 0.25,
+        kb_layout     = "us",
+        kb_variant    = "intl",
+        sensitivity   = 0.25,
         accel_profile = "flat",
     },
 })
