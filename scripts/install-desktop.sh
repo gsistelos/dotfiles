@@ -3,6 +3,7 @@ set -e
 
 sudo pacman -S --needed       \
   hyprland                    \
+  hyprpaper                   \
   xdg-desktop-portal-hyprland \
   ghostty                     \
   firefox                     \
